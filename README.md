@@ -77,3 +77,8 @@ Use `data/sample/sample-sales.csv` in the upload page. Supported file types: `.c
 - Uploaded files are stored temporarily under `ai-engine/uploads/` and are excluded from Git.
 - This is an MVP foundation, not a production deployment. Authentication, persistent dataset storage, database support, robust file validation, rate limiting, and production observability still need to be added.
 - No LLM API key is required yet. The current engine performs deterministic data processing and does not send uploaded data to an external AI provider.
+
+## What's new in v2
+- Generic insights engine (`ai-engine/analytics/insights.py`): KPIs, trend over time, category breakdowns, correlations, outliers, data-quality score and plain-English insights for any CSV/Excel file.
+- New dashboard (`frontend/src/components/InsightsDashboard.jsx`): KPI cards, trend chart, bar/pie breakdowns, relationships, outliers, searchable data table and Save as PDF.
+- Removed the scikit-learn dependency (outliers now use the IQR method).

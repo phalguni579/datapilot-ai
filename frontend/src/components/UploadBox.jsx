@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { uploadDataset } from "../services/datasetApi";
 import DashboardCharts from "./DashboardCharts";
+import InsightsDashboard from "./InsightsDashboard";
 
 export default function UploadBox() {
   const [file, setFile] = useState(null);
@@ -234,6 +235,13 @@ export default function UploadBox() {
               ← Upload another
             </button>
 
+            <button
+              className="secondary-button"
+              onClick={() => window.print()}
+            >
+              ⬇ Save as PDF
+            </button>
+
           </div>
 
 
@@ -277,6 +285,7 @@ export default function UploadBox() {
             </div>
 
 
+            {progressEntries.length > 0 && (
             <div className="kpi-card">
 
               <span className="kpi-label">
@@ -292,6 +301,7 @@ export default function UploadBox() {
               </small>
 
             </div>
+            )}
 
 
             <div className="kpi-card">
@@ -361,6 +371,12 @@ export default function UploadBox() {
             </div>
 
           </div>
+
+
+          <InsightsDashboard
+            insights={result.insights}
+            rows={result.data?.rows || []}
+          />
 
 
           {/* ==================================

@@ -11,6 +11,7 @@ from ingestion.cleaner import clean_dataset
 from analytics.statistics import calculate_statistics
 from analytics.issue_analysis import analyze_issue_columns
 from analytics.dashboard import generate_dashboard_data
+from analytics.insights import generate_insights
 
 
 app = FastAPI(
@@ -311,6 +312,16 @@ async def upload_dataset(
 
 
         # =========================================
+        # INSIGHTS (KPIs, trends, breakdowns)
+        # =========================================
+
+        insights = generate_insights(
+            cleaned_df,
+            column_types,
+        )
+
+
+        # =========================================
         # FRONTEND DATA
         # =========================================
 
@@ -383,6 +394,10 @@ async def upload_dataset(
 
             "dashboard":
                 dashboard_data,
+
+
+            "insights":
+                insights,
 
 
             "data":
